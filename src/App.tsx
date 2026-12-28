@@ -210,7 +210,7 @@ export default function App() {
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <button type="button" className={`${iconButton} hidden sm:inline-flex`} onClick={() => history.current?.showModal()} title="Version history" aria-label="Version history"><Icon name="history" /></button>
-        <button type="button" onClick={exportSite} disabled={exporting} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 font-bold text-white hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="download" size={16} />{exporting ? 'Exporting…' : 'Export'}</button>
+        <button type="button" onClick={exportSite} disabled={exporting} title="Download HTML to publish on your own host" aria-label="Publish: download HTML for hosting" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 font-bold text-white hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="globe" size={16} />{exporting ? 'Preparing…' : 'Publish'}</button>
       </div>
     </header>
 
@@ -220,9 +220,6 @@ export default function App() {
 
     <main className={`grid min-h-0 flex-1 grid-cols-1 ${expanded ? '' : 'md:grid-cols-[minmax(300px,28fr)_minmax(0,72fr)]'}`}>
       <aside aria-label="Studio chat" className={`${expanded ? 'hidden' : mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-panel md:border-r md:border-line`}>
-        <div className="flex min-h-[61px] shrink-0 items-center justify-between gap-2 border-b border-line px-4 sm:px-5">
-          <h1 className="flex items-center gap-2 font-semibold text-white"><Icon name="sparkle" size={17} /> Studio chat</h1>
-        </div>
         <div ref={chat} className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-4 sm:px-5">
           <div className="mb-5 flex items-center gap-3 text-center text-xs font-semibold tracking-[.12em] text-muted"><span className="h-px flex-1 bg-line" /> WORKSPACE <span className="h-px flex-1 bg-line" /></div>
           <div className="ml-7 mb-5 rounded-xl rounded-tr-sm border border-[#49323d] bg-[#292029] p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
@@ -276,13 +273,13 @@ export default function App() {
 
       <section aria-label="Live website preview" className={`${mobilePanel === 'preview' || expanded ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-[#131318]`}>
         <div className="flex min-h-[61px] shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-2 sm:px-4">
-          <span className="inline-flex items-center gap-2 rounded-lg bg-raised px-2.5 py-2.5 font-semibold text-white sm:px-3"><Icon name="monitor" size={16} /> Preview</span>
+          <span className="inline-flex h-[35px] items-center gap-2 rounded-lg bg-raised px-2.5 font-semibold text-white sm:px-3"><Icon name="monitor" size={16} /> Preview</span>
           <div className="flex items-center gap-0.5 rounded-lg border border-line bg-shell p-0.5" aria-label="Preview width">
-            {(['desktop', 'mobile'] as const).map(mode => <button type="button" key={mode} aria-label={`${mode === 'desktop' ? 'Desktop' : 'Mobile'} preview`} title={`${mode === 'desktop' ? 'Desktop' : 'Mobile'} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className={`${iconButton} ${device === mode ? 'bg-raised text-white' : ''}`}><Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={17} /></button>)}
+            {(['desktop', 'mobile'] as const).map(mode => <button type="button" key={mode} aria-label={`${mode === 'desktop' ? 'Desktop' : 'Mobile'} preview`} title={`${mode === 'desktop' ? 'Desktop' : 'Mobile'} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className={`${iconButton} relative mx-[4.5px] size-[35px]! after:absolute after:inset-[-4.5px] ${device === mode ? 'bg-raised text-white' : ''}`}><Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={17} /></button>)}
           </div>
           <div className="flex items-center gap-0.5">
-            <button type="button" aria-label="Reload preview" title="Reload preview" className={iconButton} onClick={() => { setRevision(revision + 1); setNotice('Preview refreshed.') }}><Icon name="refresh" size={17} /></button>
-            <button type="button" aria-label={expanded ? 'Exit expanded preview' : 'Expand preview'} title={expanded ? 'Exit expanded preview' : 'Expand preview'} aria-pressed={expanded} className={`${iconButton} hidden md:inline-flex`} onClick={() => setExpanded(!expanded)}><Icon name={expanded ? 'collapse' : 'expand'} size={17} /></button>
+            <button type="button" aria-label="Reload preview" title="Reload preview" className={`${iconButton} relative mx-[4.5px] size-[35px]! after:absolute after:inset-[-4.5px]`} onClick={() => { setRevision(revision + 1); setNotice('Preview refreshed.') }}><Icon name="refresh" size={17} /></button>
+            <button type="button" aria-label={expanded ? 'Exit expanded preview' : 'Expand preview'} title={expanded ? 'Exit expanded preview' : 'Expand preview'} aria-pressed={expanded} className={`${iconButton} relative mx-[4.5px] hidden size-[35px]! after:absolute after:inset-[-4.5px] md:inline-flex`} onClick={() => setExpanded(!expanded)}><Icon name={expanded ? 'collapse' : 'expand'} size={17} /></button>
           </div>
         </div>
         <div className="flex min-h-0 flex-1 justify-center bg-[radial-gradient(ellipse_at_top,#23232b_0%,#141419_65%)] p-2 sm:p-4 xl:p-5">
