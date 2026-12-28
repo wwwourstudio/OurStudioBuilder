@@ -345,7 +345,7 @@ export default function App() {
             {(['desktop', 'mobile'] as const).map(mode => {
               const label = mode === 'desktop' ? 'Desktop' : 'Mobile'
               return <button type="button" key={mode} aria-label={`${label} preview`} title={`${label} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className={`group grid min-h-11 min-w-11 place-items-center rounded-lg text-muted ${mode === 'desktop' ? 'pt-2 pr-1 pb-2 pl-1' : 'p-1.5'}`}>
-                <span className={`flex h-8 w-full min-w-8 items-center justify-center gap-1.5 rounded-md border transition-colors lg:px-2 ${mode === 'desktop' ? 'border-line bg-[rgba(40,40,48,0.5)] group-hover:ring-1 group-hover:ring-muted group-aria-pressed:ring-1 group-aria-pressed:ring-[#8f576e]' : 'border-transparent group-hover:bg-raised group-hover:text-white group-aria-pressed:border-[#6a3e52] group-aria-pressed:bg-[#34232e] group-aria-pressed:text-[#ffd4e1]'}`}>
+                <span className={`flex h-8 w-full min-w-8 items-center justify-center gap-1.5 rounded-md border transition-colors lg:px-2 ${mode === 'desktop' ? 'border-line bg-[rgba(40,40,48,0.5)] shadow-none group-hover:border-muted group-aria-pressed:border-[#8f576e]' : 'border-transparent group-hover:bg-raised group-hover:text-white group-aria-pressed:border-[#6a3e52] group-aria-pressed:bg-[#34232e] group-aria-pressed:text-[#ffd4e1]'}`}>
                   <Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={16} pathStroke={mode === 'desktop' ? 'var(--color-muted)' : undefined} />
                   <span className={`hidden text-xs font-medium lg:inline ${mode === 'desktop' ? 'text-muted' : ''}`}>{label}</span>
                 </span>
@@ -367,7 +367,7 @@ export default function App() {
             <iframe key={revision} title="Northline website preview" sandbox="" srcDoc={documentFor(site, imageUrls)} className="min-h-0 w-full flex-1 bg-[#202e29]" />
           </div>
         </div>
-        <footer className="flex min-h-9 shrink-0 items-center justify-between gap-3 border-t border-line bg-panel px-3 text-xs text-muted sm:px-5"><span className="flex items-center gap-2"><span className="size-1.5 rounded-full bg-[#b4df9d]" /> Live preview</span><span>Version {current + 1} <span aria-hidden="true">·</span> Local session</span></footer>
+        <footer className="flex min-h-9 shrink-0 items-center justify-between gap-3 border-t border-line bg-panel px-3 text-xs text-muted sm:px-5"><span className="w-full border-none border-transparent text-right">Version {current + 1} <span aria-hidden="true">·</span> Local session</span></footer>
       </section>
     </main>
 
