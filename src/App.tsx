@@ -282,10 +282,21 @@ export default function App() {
 
       <section aria-label="Live website preview" className={`${mobilePanel === 'preview' || expanded ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-[#131318]`}>
         <div className="flex h-fit shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-3 py-0.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-4">
-          <span className="inline-flex items-center gap-2 font-semibold text-ink">
-            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-muted"><path d="m5 3 14 10-6.4 1.4L9.7 20 5 3Z" /></svg>
-            Edit
-          </span>
+          <button
+            type="button"
+            title="Edit with Studio chat"
+            onClick={() => {
+              setExpanded(false)
+              setMobilePanel('chat')
+              requestAnimationFrame(() => input.current?.focus())
+            }}
+            className="group inline-flex min-h-11 shrink-0 items-center justify-self-start rounded-lg text-sm font-medium text-muted"
+          >
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
+              <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d="m5 3 14 10-6.4 1.4L9.7 20 5 3Z" /></svg>
+              Edit
+            </span>
+          </button>
           <div role="group" aria-label="Preview device" className="relative isolate flex items-center before:absolute before:inset-x-0 before:inset-y-1 before:-z-10 before:rounded-lg before:border before:border-line before:bg-shell">
             {(['desktop', 'mobile'] as const).map(mode => {
               const label = mode === 'desktop' ? 'Desktop' : 'Mobile'
