@@ -120,9 +120,9 @@ function revise(site: Site, prompt: string): { changes: Partial<Site>; reply: st
   }
 }
 
-function Assistant({ children, avatarStyle = 'border-[#65334a] bg-[#32202a]' }: { children: ReactNode; avatarStyle?: string }) {
+function Assistant({ children }: { children: ReactNode }) {
   return <div className="flex items-start gap-3">
-    <span className={`grid size-8 shrink-0 place-items-center rounded-lg border text-accent ${avatarStyle}`}><Icon name="sparkle" size={16} /></span>
+    <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-line bg-shell text-accent"><Icon name="sparkle" size={16} /></span>
     <div className="min-w-0 flex-1 pt-1"><div className="mb-2 text-sm font-semibold text-white">OurStudio</div>{children}</div>
   </div>
 }
@@ -213,9 +213,9 @@ export default function App() {
           </svg>
           <span className="font-kodchasan text-[15px] leading-none font-bold tracking-[-0.04em] text-white">OurStudio</span>
         </div>
-        <span className="text-lg text-[#777680]" aria-hidden="true">/</span>
+        <span className="text-lg text-muted" aria-hidden="true">/</span>
         <button type="button" className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-md text-left font-medium text-white hover:text-accent" onClick={() => history.current?.showModal()} aria-label="Northline project, version history"><span className="truncate text-[12px]">Northline</span><Icon name="chevron" size={15} /></button>
-        <span className="hidden items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 py-1 text-[10px] leading-4 text-muted sm:inline-flex"><span className="size-1.5 rounded-full bg-[#b4df9d]" /> Draft</span>
+        <span className="hidden items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 py-1 text-[10px] leading-4 text-muted sm:inline-flex"><span className="size-1.5 rounded-full bg-white" /> Draft</span>
       </div>
       <div className="flex shrink-0 items-center gap-2 rounded-lg">
         <button type="button" className={`${iconButton} hidden sm:inline-flex`} onClick={() => history.current?.showModal()} title="Version history" aria-label="Version history"><Icon name="history" /></button>
@@ -230,18 +230,18 @@ export default function App() {
     <main className={`grid min-h-0 flex-1 grid-cols-1 ${expanded ? '' : 'md:grid-cols-[minmax(300px,28fr)_minmax(0,72fr)]'}`}>
       <aside aria-label="Studio chat" className={`${expanded ? 'hidden' : mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-panel md:border-r md:border-line`}>
         <div ref={chat} className="min-h-0 flex-1 overflow-y-auto p-[15px] text-[12px] [&_*]:text-[12px]!">
-          <div className="ml-7 mb-5 rounded-xl border border-[#49323d] bg-[#292029] p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
+          <div className="ml-7 mb-5 rounded-xl border border-line bg-raised p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
           <div role="log" aria-label="Conversation" className="space-y-5">
-            <Assistant avatarStyle="border-line [background-color:var(--tw-gradient-via)]">
+            <Assistant>
               <p className="leading-relaxed text-muted">I built a first draft for Northline with an immersive hero, featured journeys, and a layout that adapts to any screen.</p>
-              <button type="button" onClick={() => { setMobilePanel('preview'); setNotice('Viewing the current Northline draft.') }} className="mt-3.5 flex w-full items-center gap-3 rounded-xl border border-line bg-[#1c1c21] p-3 text-left hover:bg-raised">
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#292b27] text-[#c8e5ad]"><Icon name="layers" size={17} /></span>
+              <button type="button" onClick={() => { setMobilePanel('preview'); setNotice('Viewing the current Northline draft.') }} className="mt-3.5 flex w-full items-center gap-3 rounded-xl border border-line bg-shell p-3 text-left hover:bg-raised">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-raised text-white"><Icon name="layers" size={17} /></span>
                 <span className="min-w-0 flex-1"><span className="block font-semibold text-white">Website draft</span><span className="block text-sm text-muted">Ready to preview</span></span>
-                <span className="text-[#b4df9d]"><Icon name="check" size={17} /></span>
+                <span className="text-white"><Icon name="check" size={17} /></span>
               </button>
               <p className="mt-3.5 leading-relaxed text-muted">What would you like to refine next?</p>
             </Assistant>
-            {messages.map((message, i) => <div key={i} className="space-y-4"><p className="ml-7 rounded-xl rounded-tr-sm border border-[#49323d] bg-[#292029] p-3.5 wrap-break-word">{message.prompt}</p><Assistant><p className="leading-relaxed text-muted">{message.reply}</p></Assistant></div>)}
+            {messages.map((message, i) => <div key={i} className="space-y-4"><p className="ml-7 rounded-xl rounded-tr-sm border border-line bg-raised p-3.5 wrap-break-word">{message.prompt}</p><Assistant><p className="leading-relaxed text-muted">{message.reply}</p></Assistant></div>)}
           </div>
         </div>
 
@@ -304,7 +304,7 @@ export default function App() {
             </div>
             <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l from-panel to-transparent opacity-0 transition-opacity peer-data-[overflow=true]:opacity-100" />
           </div>
-          <form onSubmit={submit} className="flex min-w-0 items-end rounded-xl border border-[#45434b] bg-[#1d1d22] p-0.5 focus-within:border-accent">
+          <form onSubmit={submit} className="flex min-w-0 items-end rounded-xl border border-line bg-shell p-0.5 focus-within:border-accent">
             <label
               className="relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-raised hover:text-white focus-within:ring-2 focus-within:ring-accent"
               onDragOver={event => {
@@ -328,13 +328,13 @@ export default function App() {
             </label>
             <textarea ref={input} aria-label="Describe a website change" value={prompt} maxLength={1000} onChange={event => setPrompt(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit() } }} rows={1} className="field-sizing-content max-h-28 min-h-11 min-w-0 flex-1 resize-none px-0.5 py-3 text-[12px] leading-5 focus-visible:outline-none" />
             <button type="submit" aria-label="Send prompt" title="Send prompt" disabled={!prompt.trim()} className="group grid size-11 shrink-0 place-items-center rounded-lg">
-              <span className="grid size-8 place-items-center rounded-lg bg-accent text-[#24111a] transition-colors group-enabled:group-hover:bg-[#ff91ad] group-disabled:bg-raised group-disabled:text-muted"><Icon name="up" size={17} /></span>
+              <span className="grid size-8 place-items-center rounded-lg bg-accent text-black transition-colors group-enabled:group-hover:bg-muted group-disabled:bg-raised group-disabled:text-muted"><Icon name="up" size={17} /></span>
             </button>
           </form>
         </div>
       </aside>
 
-      <section aria-label="Live website preview" className={`${mobilePanel === 'preview' || expanded ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-[#131318]`}>
+      <section aria-label="Live website preview" className={`${mobilePanel === 'preview' || expanded ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-shell`}>
         <div className="flex h-fit shrink-0 items-center justify-between gap-2 border-b border-line bg-panel pt-0 pr-2 pb-0 pl-2 sm:grid sm:grid-cols-[1fr_auto_1fr]">
           <button
             type="button"
@@ -346,7 +346,7 @@ export default function App() {
             }}
             className="group inline-flex min-h-11 shrink-0 items-center justify-self-start rounded-lg text-sm font-medium text-muted"
           >
-            <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-accent bg-[rgba(255,115,155,0.17)] px-2.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line bg-raised px-2.5 text-ink transition-colors group-hover:border-muted group-hover:bg-ink group-hover:text-black">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d="m5 3 14 10-6.4 1.4L9.7 20 5 3Z" /></svg>
               Edit
             </span>
@@ -355,9 +355,9 @@ export default function App() {
             {(['desktop', 'mobile'] as const).map(mode => {
               const label = mode === 'desktop' ? 'Desktop' : 'Mobile'
               return <button type="button" key={mode} aria-label={`${label} preview`} title={`${label} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className={`group grid min-h-11 min-w-11 place-items-center rounded-lg text-muted ${mode === 'desktop' ? 'pt-2 pr-1 pb-2 pl-1' : 'p-1.5'}`}>
-                <span className={`flex h-8 w-full min-w-8 items-center justify-center gap-1.5 border transition-colors lg:px-2 ${mode === 'desktop' ? 'rounded-md border-line bg-[rgba(40,40,48,0.5)] shadow-none group-hover:border-muted group-aria-pressed:border-[#8f576e]' : 'rounded-lg border-transparent group-hover:bg-raised group-hover:text-white group-aria-pressed:border-[#6a3e52] group-aria-pressed:bg-[#34232e] group-aria-pressed:text-[#ffd4e1]'}`}>
-                  <Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={16} pathStroke={mode === 'desktop' ? 'var(--color-muted)' : undefined} />
-                  <span className={`hidden text-xs font-medium lg:inline ${mode === 'desktop' ? 'text-muted' : ''}`}>{label}</span>
+                <span className={`flex h-8 w-full min-w-8 items-center justify-center gap-1.5 border border-transparent transition-colors group-hover:bg-raised group-hover:text-white group-aria-pressed:border-line group-aria-pressed:bg-white group-aria-pressed:text-black lg:px-2 ${mode === 'desktop' ? 'rounded-md shadow-none' : 'rounded-lg'}`}>
+                  <Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={16} />
+                  <span className="hidden text-xs font-medium lg:inline">{label}</span>
                 </span>
               </button>
             })}
@@ -367,16 +367,16 @@ export default function App() {
             <button type="button" aria-label={expanded ? 'Exit expanded preview' : 'Expand preview'} title={expanded ? 'Exit expanded preview' : 'Expand preview'} aria-pressed={expanded} className={`${iconButton} hidden aria-pressed:bg-raised aria-pressed:text-white md:inline-flex`} onClick={() => setExpanded(!expanded)}><Icon name={expanded ? 'collapse' : 'expand'} size={16} /></button>
           </div>
         </div>
-        <div className="flex min-h-0 flex-1 justify-center bg-[radial-gradient(ellipse_at_top,#23232b_0%,#141419_65%)] p-2 sm:p-4 xl:p-5">
-          <div className={`flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#393941] bg-panel shadow-[0_12px_45px_#0007] ${device === 'mobile' ? 'max-w-[390px]' : ''}`}>
-            <iframe key={revision} title="Northline website preview" sandbox="" srcDoc={documentFor(site, imageUrls)} className="min-h-0 w-full flex-1 bg-[#202e29]" />
+        <div className="flex min-h-0 flex-1 justify-center bg-[radial-gradient(ellipse_at_top,var(--color-raised),var(--color-shell)_70%)] p-2 sm:p-4 xl:p-5">
+          <div className={`flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-panel shadow-[0_12px_45px_#0007] ${device === 'mobile' ? 'max-w-[390px]' : ''}`}>
+            <iframe key={revision} title="Northline website preview" sandbox="" srcDoc={documentFor(site, imageUrls)} className="min-h-0 w-full flex-1 bg-shell" />
           </div>
         </div>
         <footer className="flex min-h-9 shrink-0 items-center justify-between gap-3 border-t border-line bg-panel px-3 text-xs text-muted sm:px-5"><span className="w-full border-none border-transparent text-right">Version {current + 1} <span aria-hidden="true">·</span> Local session</span></footer>
       </section>
     </main>
 
-    <dialog ref={history} aria-labelledby="versions-title" className="fixed inset-0 m-auto max-h-[80dvh] w-[min(92vw,450px)] rounded-xl border border-[#45434b] bg-panel p-5 text-ink backdrop:bg-black/65">
+    <dialog ref={history} aria-labelledby="versions-title" className="fixed inset-0 m-auto max-h-[80dvh] w-[min(92vw,450px)] rounded-xl border border-line bg-panel p-5 text-ink backdrop:bg-black/65">
       <div className="flex items-center justify-between gap-2"><h2 id="versions-title" className="text-lg font-bold">Version history</h2><button type="button" autoFocus aria-label="Close version history" className={iconButton} onClick={() => history.current?.close()}><Icon name="close" /></button></div>
       <p className="mb-4 text-muted">Switch between drafts from this session.</p>
       <ul className="space-y-2">{versions.map((version, i) => <li key={i}><button type="button" aria-current={current === i ? 'true' : undefined} onClick={() => { setCurrent(i); history.current?.close(); setNotice(`Viewing version ${i + 1}.`) }} className={`${pill} w-full justify-between py-2 text-left ${current === i ? 'bg-raised' : ''}`}><span className="min-w-0 wrap-break-word"><strong>V{i + 1}</strong> · {version.label}</span>{current === i && <Icon name="check" size={16} />}</button></li>)}</ul>
