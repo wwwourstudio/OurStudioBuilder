@@ -202,10 +202,10 @@ export default function App() {
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <div className="flex shrink-0 items-center gap-2">
           <svg aria-hidden="true" viewBox="0 0 36 36" className="size-8 shrink-0 sm:size-9" fill="none">
-            <rect x=".5" y=".5" width="35" height="35" rx="10" fill="var(--color-black)" stroke="var(--color-line)" />
+            <rect x=".5" y=".5" width="35" height="35" rx="10" fill="var(--color-black)" stroke="var(--color-white)" />
             <path
               d="M24.7 10.9a9.8 9.8 0 0 0-15.5 11.4l6.2-6.5H20m-8.7 9.3a9.8 9.8 0 0 0 15.5-11.4l-6.2 6.5H16"
-              stroke="#c4b5fd"
+              stroke="var(--color-white)"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
