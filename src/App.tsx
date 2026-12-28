@@ -265,7 +265,18 @@ export default function App() {
               }}
               className="peer overflow-x-auto overscroll-x-contain scroll-pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
-              <div className="flex w-max flex-nowrap items-center gap-1 px-1">
+              <div
+                ref={strip => {
+                  const scroller = strip?.parentElement
+                  if (!strip || !scroller) return
+                  const sync = () => { strip.dataset.overflowLeft = String(scroller.scrollLeft > 1) }
+                  scroller.addEventListener('scroll', sync, { passive: true })
+                  sync()
+                  return () => scroller.removeEventListener('scroll', sync)
+                }}
+                className="group/pills flex w-max flex-nowrap items-center gap-1 px-1"
+              >
+                <span aria-hidden="true" className="pointer-events-none sticky left-0 z-10 -mr-1 w-0 shrink-0 self-stretch opacity-0 transition-opacity before:absolute before:inset-y-0 before:left-0 before:w-6 before:bg-linear-to-r before:from-panel before:to-transparent group-data-[overflow-left=true]/pills:opacity-100" />
                 {([
                   ...suggestions.map(suggestion => ({
                     ...suggestion,
