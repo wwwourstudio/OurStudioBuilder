@@ -246,36 +246,31 @@ export default function App() {
           </div>
           <form onSubmit={submit} className="rounded-xl border border-[#45434b] bg-[#1d1d22] p-2 focus-within:border-accent">
             <textarea ref={input} aria-label="Describe a website change" value={prompt} maxLength={1000} onChange={event => setPrompt(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit() } }} placeholder="Describe what you want to change…" rows={2} className="block w-full resize-none rounded-md px-2 py-2 leading-relaxed placeholder:text-muted focus-visible:outline-none" />
-            <div className="flex items-center justify-between gap-2 pl-2"><span className="inline-flex items-center gap-1.5 text-muted"><Icon name="sparkle" size={15} /> Studio assistant</span><button type="submit" aria-label="Send prompt" title="Send prompt" disabled={!prompt.trim()} className="grid size-11 shrink-0 place-items-center rounded-lg bg-black text-white enabled:hover:text-accent disabled:text-muted"><Icon name="up" size={19} /></button></div>
+            <div className="flex items-center justify-between gap-2 pl-2">
+              <label
+                className="relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-raised hover:text-white focus-within:ring-2 focus-within:ring-accent"
+                onDragOver={event => {
+                  if (event.dataTransfer.types.includes('Files')) {
+                    event.preventDefault()
+                    event.dataTransfer.dropEffect = 'copy'
+                  }
+                }}
+                onDrop={event => {
+                  if (!event.dataTransfer.files.length) return
+                  event.preventDefault()
+                  const picker = event.currentTarget.querySelector('input')
+                  if (picker) {
+                    picker.files = event.dataTransfer.files
+                    picker.focus()
+                  }
+                }}
+              >
+                <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.65} strokeLinecap="round" strokeLinejoin="round"><path d="m21.4 11.6-8.9 8.9a5 5 0 0 1-7.1-7.1l9.9-9.9a3.3 3.3 0 0 1 4.7 4.7l-9.9 9.9a1.7 1.7 0 0 1-2.4-2.4l8.9-8.9" /></svg>
+                <input type="file" multiple aria-label="Attach files or images (local only)" title="Attach files or images (local only)" className="absolute inset-0 size-full cursor-pointer opacity-0 file:cursor-pointer" />
+              </label>
+              <button type="submit" aria-label="Send prompt" title="Send prompt" disabled={!prompt.trim()} className="grid size-11 shrink-0 place-items-center rounded-lg bg-black text-white enabled:hover:text-accent disabled:text-muted"><Icon name="up" size={19} /></button>
+            </div>
           </form>
-          <label
-            className="mt-2.5 flex min-w-0 cursor-pointer flex-col rounded-lg border border-dashed border-[#62616c] bg-shell px-3 pt-2.5 hover:border-muted focus-within:border-accent"
-            onDragOver={event => {
-              if (event.dataTransfer.types.includes('Files')) {
-                event.preventDefault()
-                event.dataTransfer.dropEffect = 'copy'
-              }
-            }}
-            onDrop={event => {
-              if (!event.dataTransfer.files.length) return
-              event.preventDefault()
-              const picker = event.currentTarget.querySelector('input')
-              if (picker) {
-                picker.files = event.dataTransfer.files
-                picker.focus()
-              }
-            }}
-          >
-            <span className="flex items-center gap-2 font-semibold text-ink"><Icon name="plus" size={16} /> Attach files or images</span>
-            <span id="attachment-hint" className="text-sm text-muted">Drop files here or browse. Files stay on this device.</span>
-            <input
-              type="file"
-              multiple
-              aria-label="Choose files or images"
-              aria-describedby="attachment-hint"
-              className="block min-h-11 w-full min-w-0 cursor-pointer rounded-md text-sm leading-[44px] text-muted file:mr-2 file:min-h-11 file:cursor-pointer file:border-0 file:bg-transparent file:font-semibold file:text-ink"
-            />
-          </label>
         </div>
       </aside>
 
