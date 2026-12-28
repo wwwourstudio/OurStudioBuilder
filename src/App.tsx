@@ -229,7 +229,7 @@ export default function App() {
 
     <main className={`grid min-h-0 flex-1 grid-cols-1 ${expanded ? '' : 'md:grid-cols-[minmax(300px,28fr)_minmax(0,72fr)]'}`}>
       <aside aria-label="Studio chat" className={`${expanded ? 'hidden' : mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-panel md:border-r md:border-line`}>
-        <div ref={chat} className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-4 sm:px-5">
+        <div ref={chat} className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-4 text-[12px] sm:px-5 [&_*]:text-[12px]!">
           <div className="mb-5 flex items-center gap-3 text-center text-xs font-semibold tracking-[.12em] text-muted"><span className="h-px flex-1 bg-line" /> WORKSPACE <span className="h-px flex-1 bg-line" /></div>
           <div className="ml-7 mb-5 rounded-xl rounded-tr-sm border border-[#49323d] bg-[#292029] p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
           <div role="log" aria-label="Conversation" className="space-y-5">
