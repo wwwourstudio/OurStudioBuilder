@@ -200,9 +200,18 @@ export default function App() {
   return <div className="flex h-dvh min-h-[430px] flex-col overflow-hidden bg-shell text-sm text-ink">
     <header className="flex min-h-[66px] shrink-0 items-center justify-between gap-2 border-b border-line px-3 sm:gap-4 sm:px-5">
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-        <div className="flex shrink-0 items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-[9px] border border-line bg-black"><Icon name="logo" size={17} pathStroke="var(--color-ink)" /></span>
-          <span className="font-kodchasan text-[14px] font-black tracking-tight">OurStudio</span>
+        <div className="flex shrink-0 items-center gap-2">
+          <svg aria-hidden="true" viewBox="0 0 36 36" className="size-8 shrink-0 sm:size-9" fill="none">
+            <rect x=".5" y=".5" width="35" height="35" rx="10" fill="var(--color-black)" stroke="var(--color-line)" />
+            <path
+              d="M24.7 10.9a9.8 9.8 0 0 0-15.5 11.4l6.2-6.5H20m-8.7 9.3a9.8 9.8 0 0 0 15.5-11.4l-6.2 6.5H16"
+              stroke="var(--color-accent)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span className="font-kodchasan text-[15px] leading-none font-bold tracking-[-0.04em] text-white sm:text-[17px]">OurStudio</span>
         </div>
         <span className="text-lg text-[#777680]" aria-hidden="true">/</span>
         <button type="button" className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-md text-left font-medium text-white hover:text-accent" onClick={() => history.current?.showModal()} aria-label="Northline project, version history"><span className="truncate">Northline</span><Icon name="chevron" size={15} /></button>
