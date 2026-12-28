@@ -23,8 +23,8 @@ const icons = {
   panel: 'M3 4h18v16H3zM9 4v16',
 }
 
-function Icon({ name, size = 18 }: { name: keyof typeof icons; size?: number }) {
-  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.65} strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d={icons[name]} /></svg>
+function Icon({ name, size = 18, pathStroke }: { name: keyof typeof icons; size?: number; pathStroke?: string }) {
+  return <svg aria-hidden="true" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.65} strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d={icons[name]} stroke={pathStroke} /></svg>
 }
 
 const iconButton = 'inline-flex size-11 shrink-0 items-center justify-center rounded-lg text-muted transition-colors hover:bg-raised hover:text-white'
@@ -120,9 +120,9 @@ function revise(site: Site, prompt: string): { changes: Partial<Site>; reply: st
   }
 }
 
-function Assistant({ children }: { children: ReactNode }) {
+function Assistant({ children, avatarStyle = 'border-[#65334a] bg-[#32202a]' }: { children: ReactNode; avatarStyle?: string }) {
   return <div className="flex items-start gap-3">
-    <span className="grid size-8 shrink-0 place-items-center rounded-lg border border-[#65334a] bg-[#32202a] text-accent"><Icon name="sparkle" size={16} /></span>
+    <span className={`grid size-8 shrink-0 place-items-center rounded-lg border text-accent ${avatarStyle}`}><Icon name="sparkle" size={16} /></span>
     <div className="min-w-0 flex-1 pt-1"><div className="mb-2 text-sm font-semibold text-white">OurStudio</div>{children}</div>
   </div>
 }
@@ -201,8 +201,8 @@ export default function App() {
     <header className="flex min-h-[66px] shrink-0 items-center justify-between gap-2 border-b border-line px-3 sm:gap-4 sm:px-5">
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <div className="flex shrink-0 items-center gap-2.5">
-          <span className="grid size-8 place-items-center rounded-[9px] bg-accent text-[#24111a]"><Icon name="logo" size={17} /></span>
-          <span className="text-[17px] font-bold tracking-tight">OurStudio<span className="text-accent">.</span></span>
+          <span className="grid size-8 place-items-center rounded-[9px] border border-line bg-black"><Icon name="logo" size={17} pathStroke="var(--color-ink)" /></span>
+          <span className="font-kodchasan text-[14px] font-black tracking-tight">OurStudio</span>
         </div>
         <span className="text-lg text-[#777680]" aria-hidden="true">/</span>
         <button type="button" className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-md text-left font-medium text-white hover:text-accent" onClick={() => history.current?.showModal()} aria-label="Northline project, version history"><span className="truncate">Northline</span><Icon name="chevron" size={15} /></button>
@@ -210,7 +210,7 @@ export default function App() {
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <button type="button" className={`${iconButton} hidden sm:inline-flex`} onClick={() => history.current?.showModal()} title="Version history" aria-label="Version history"><Icon name="history" /></button>
-        <button type="button" onClick={exportSite} disabled={exporting} className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-accent px-3 font-bold text-[#24111a] hover:bg-[#ff91ad] disabled:opacity-70 sm:px-4"><Icon name="download" size={16} />{exporting ? 'Exporting…' : 'Export'}</button>
+        <button type="button" onClick={exportSite} disabled={exporting} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-black px-3 font-bold text-white hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="download" size={16} />{exporting ? 'Exporting…' : 'Export'}</button>
       </div>
     </header>
 
@@ -228,7 +228,7 @@ export default function App() {
           <div className="mb-5 flex items-center gap-3 text-center text-xs font-semibold tracking-[.12em] text-muted"><span className="h-px flex-1 bg-line" /> WORKSPACE <span className="h-px flex-1 bg-line" /></div>
           <div className="ml-7 mb-5 rounded-xl rounded-tr-sm border border-[#49323d] bg-[#292029] p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
           <div role="log" aria-label="Conversation" className="space-y-5">
-            <Assistant>
+            <Assistant avatarStyle="border-line bg-raised">
               <p className="leading-relaxed text-muted">I built a first draft for Northline with an immersive hero, featured journeys, and a layout that adapts to any screen.</p>
               <button type="button" onClick={() => { setMobilePanel('preview'); setNotice('Viewing the current Northline draft.') }} className="mt-3.5 flex w-full items-center gap-3 rounded-xl border border-line bg-[#1c1c21] p-3 text-left hover:bg-raised">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#292b27] text-[#c8e5ad]"><Icon name="layers" size={17} /></span>
@@ -247,7 +247,7 @@ export default function App() {
           </div>
           <form onSubmit={submit} className="rounded-xl border border-[#45434b] bg-[#1d1d22] p-2 focus-within:border-accent">
             <textarea ref={input} aria-label="Describe a website change" value={prompt} maxLength={1000} onChange={event => setPrompt(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit() } }} placeholder="Describe what you want to change…" rows={2} className="block w-full resize-none rounded-md px-2 py-2 leading-relaxed placeholder:text-muted focus-visible:outline-none" />
-            <div className="flex items-center justify-between gap-2 pl-2"><span className="inline-flex items-center gap-1.5 text-muted"><Icon name="sparkle" size={15} /> Studio assistant</span><button type="submit" aria-label="Send prompt" title="Send prompt" disabled={!prompt.trim()} className="grid size-11 shrink-0 place-items-center rounded-lg bg-accent text-[#24111a] hover:bg-[#ff91ad] disabled:bg-[#b65070] disabled:text-white"><Icon name="up" size={19} /></button></div>
+            <div className="flex items-center justify-between gap-2 pl-2"><span className="inline-flex items-center gap-1.5 text-muted"><Icon name="sparkle" size={15} /> Studio assistant</span><button type="submit" aria-label="Send prompt" title="Send prompt" disabled={!prompt.trim()} className="grid size-11 shrink-0 place-items-center rounded-lg bg-black text-white enabled:hover:text-accent disabled:text-muted"><Icon name="up" size={19} /></button></div>
           </form>
           <p className="mt-2.5 text-center text-sm text-muted">Changes stay in this session.</p>
         </div>
