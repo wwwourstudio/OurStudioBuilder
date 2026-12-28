@@ -272,7 +272,7 @@ export default function App() {
       </aside>
 
       <section aria-label="Live website preview" className={`${mobilePanel === 'preview' || expanded ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-[#131318]`}>
-        <div className="flex min-h-[61px] shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-2 sm:px-4">
+        <div className="flex h-fit min-h-[61px] shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-2 sm:px-4">
           <span className="inline-flex h-[35px] items-center gap-2 rounded-lg bg-raised px-2.5 font-semibold text-white sm:px-3"><Icon name="monitor" size={16} /> Preview</span>
           <div className="flex items-center gap-0.5 rounded-lg border border-line bg-shell p-0.5" aria-label="Preview width">
             {(['desktop', 'mobile'] as const).map(mode => <button type="button" key={mode} aria-label={`${mode === 'desktop' ? 'Desktop' : 'Mobile'} preview`} title={`${mode === 'desktop' ? 'Desktop' : 'Mobile'} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className={`${iconButton} relative mx-[4.5px] size-[35px]! after:absolute after:inset-[-4.5px] ${device === mode ? 'bg-raised text-white' : ''}`}><Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={17} /></button>)}
