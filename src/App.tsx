@@ -248,7 +248,34 @@ export default function App() {
             <textarea ref={input} aria-label="Describe a website change" value={prompt} maxLength={1000} onChange={event => setPrompt(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit() } }} placeholder="Describe what you want to change…" rows={2} className="block w-full resize-none rounded-md px-2 py-2 leading-relaxed placeholder:text-muted focus-visible:outline-none" />
             <div className="flex items-center justify-between gap-2 pl-2"><span className="inline-flex items-center gap-1.5 text-muted"><Icon name="sparkle" size={15} /> Studio assistant</span><button type="submit" aria-label="Send prompt" title="Send prompt" disabled={!prompt.trim()} className="grid size-11 shrink-0 place-items-center rounded-lg bg-black text-white enabled:hover:text-accent disabled:text-muted"><Icon name="up" size={19} /></button></div>
           </form>
-          <p className="mt-2.5 text-center text-sm text-muted">Changes stay in this session.</p>
+          <label
+            className="mt-2.5 flex min-w-0 cursor-pointer flex-col rounded-lg border border-dashed border-[#62616c] bg-shell px-3 pt-2.5 hover:border-muted focus-within:border-accent"
+            onDragOver={event => {
+              if (event.dataTransfer.types.includes('Files')) {
+                event.preventDefault()
+                event.dataTransfer.dropEffect = 'copy'
+              }
+            }}
+            onDrop={event => {
+              if (!event.dataTransfer.files.length) return
+              event.preventDefault()
+              const picker = event.currentTarget.querySelector('input')
+              if (picker) {
+                picker.files = event.dataTransfer.files
+                picker.focus()
+              }
+            }}
+          >
+            <span className="flex items-center gap-2 font-semibold text-ink"><Icon name="plus" size={16} /> Attach files or images</span>
+            <span id="attachment-hint" className="text-sm text-muted">Drop files here or browse. Files stay on this device.</span>
+            <input
+              type="file"
+              multiple
+              aria-label="Choose files or images"
+              aria-describedby="attachment-hint"
+              className="block min-h-11 w-full min-w-0 cursor-pointer rounded-md text-sm leading-[44px] text-muted file:mr-2 file:min-h-11 file:cursor-pointer file:border-0 file:bg-transparent file:font-semibold file:text-ink"
+            />
+          </label>
         </div>
       </aside>
 
