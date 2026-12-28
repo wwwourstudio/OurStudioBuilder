@@ -281,14 +281,22 @@ export default function App() {
       </aside>
 
       <section aria-label="Live website preview" className={`${mobilePanel === 'preview' || expanded ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-[#131318]`}>
-        <div className="flex h-fit min-h-[61px] shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-2 sm:px-4">
-          <span className="inline-flex h-[35px] items-center gap-2 rounded-lg bg-raised px-2.5 font-semibold text-white sm:px-3"><Icon name="monitor" size={16} /> Preview</span>
-          <div className="flex items-center gap-0.5 rounded-lg border border-line bg-shell p-0.5" aria-label="Preview width">
-            {(['desktop', 'mobile'] as const).map(mode => <button type="button" key={mode} aria-label={`${mode === 'desktop' ? 'Desktop' : 'Mobile'} preview`} title={`${mode === 'desktop' ? 'Desktop' : 'Mobile'} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className={`${iconButton} relative mx-[4.5px] size-[35px]! after:absolute after:inset-[-4.5px] ${device === mode ? 'bg-raised text-white' : ''}`}><Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={17} /></button>)}
+        <div className="flex h-fit shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-3 py-0.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-4">
+          <span className="inline-flex items-center gap-2 font-semibold text-ink"><span className="text-muted"><Icon name="panel" size={15} /></span> Preview</span>
+          <div role="group" aria-label="Preview device" className="relative isolate flex items-center before:absolute before:inset-x-0 before:inset-y-1 before:-z-10 before:rounded-lg before:border before:border-line before:bg-shell">
+            {(['desktop', 'mobile'] as const).map(mode => {
+              const label = mode === 'desktop' ? 'Desktop' : 'Mobile'
+              return <button type="button" key={mode} aria-label={`${label} preview`} title={`${label} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className="group grid min-h-11 min-w-11 place-items-center rounded-lg p-1.5 text-muted">
+                <span className="flex h-8 w-full min-w-8 items-center justify-center gap-1.5 rounded-md border border-transparent transition-colors group-hover:bg-raised group-hover:text-white group-aria-pressed:border-[#6a3e52] group-aria-pressed:bg-[#34232e] group-aria-pressed:text-[#ffd4e1] lg:px-2">
+                  <Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={16} />
+                  <span className="hidden font-medium lg:inline">{label}</span>
+                </span>
+              </button>
+            })}
           </div>
-          <div className="flex items-center gap-0.5">
-            <button type="button" aria-label="Reload preview" title="Reload preview" className={`${iconButton} relative mx-[4.5px] size-[35px]! after:absolute after:inset-[-4.5px]`} onClick={() => { setRevision(revision + 1); setNotice('Preview refreshed.') }}><Icon name="refresh" size={17} /></button>
-            <button type="button" aria-label={expanded ? 'Exit expanded preview' : 'Expand preview'} title={expanded ? 'Exit expanded preview' : 'Expand preview'} aria-pressed={expanded} className={`${iconButton} relative mx-[4.5px] hidden size-[35px]! after:absolute after:inset-[-4.5px] md:inline-flex`} onClick={() => setExpanded(!expanded)}><Icon name={expanded ? 'collapse' : 'expand'} size={17} /></button>
+          <div role="group" aria-label="Preview actions" className="flex items-center justify-self-end">
+            <button type="button" aria-label="Reload preview" title="Reload preview" className={iconButton} onClick={() => { setRevision(revision + 1); setNotice('Preview refreshed.') }}><Icon name="refresh" size={16} /></button>
+            <button type="button" aria-label={expanded ? 'Exit expanded preview' : 'Expand preview'} title={expanded ? 'Exit expanded preview' : 'Expand preview'} aria-pressed={expanded} className={`${iconButton} hidden aria-pressed:bg-raised aria-pressed:text-white md:inline-flex`} onClick={() => setExpanded(!expanded)}><Icon name={expanded ? 'collapse' : 'expand'} size={16} /></button>
           </div>
         </div>
         <div className="flex min-h-0 flex-1 justify-center bg-[radial-gradient(ellipse_at_top,#23232b_0%,#141419_65%)] p-2 sm:p-4 xl:p-5">
