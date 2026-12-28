@@ -267,7 +267,16 @@ export default function App() {
               className="peer overflow-x-auto overscroll-x-contain scroll-pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
             >
               <div className="flex w-max flex-nowrap items-center gap-1 px-1">
-                {suggestions.map(suggestion => (
+                {([
+                  ...suggestions.map(suggestion => ({
+                    ...suggestion,
+                    label: suggestion.icon === 'palette' ? 'Colors' : suggestion.icon === 'plus' ? 'Add section' : suggestion.label,
+                  })),
+                  { icon: 'text', label: 'New headline', prompt: 'Set headline to “Find your wild.”' },
+                  { icon: 'text', label: 'New subtitle', prompt: 'Set subtitle to “Small groups, local guides, and wild places worth the journey.”' },
+                  { icon: 'layers', label: 'Compact hero', prompt: 'Make the hero more compact.' },
+                  { icon: 'expand', label: 'Taller hero', prompt: 'Make a taller hero.' },
+                ] as const).map(suggestion => (
                   <button
                     type="button"
                     key={suggestion.label}
@@ -275,9 +284,9 @@ export default function App() {
                     onClick={() => { setPrompt(suggestion.prompt); input.current?.focus() }}
                     className="group inline-flex h-11 min-w-11 shrink-0 items-center rounded-full text-sm leading-4 tracking-tight whitespace-nowrap text-muted focus-visible:outline-offset-[-2px]"
                   >
-                    <span className="inline-flex h-6 items-center gap-1 rounded-full border border-line bg-shell px-1.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
+                    <span className="inline-flex h-7 items-center gap-1 rounded-full border border-line bg-shell px-2.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
                       <Icon name={suggestion.icon} size={12} />
-                      {suggestion.icon === 'palette' ? 'Colors' : suggestion.icon === 'text' ? 'Refine copy' : 'Add section'}
+                      {suggestion.label}
                     </span>
                   </button>
                 ))}
