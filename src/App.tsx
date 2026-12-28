@@ -247,21 +247,43 @@ export default function App() {
         </div>
 
         <div className="shrink-0 border-t border-line bg-panel px-3 pt-0.5 pb-3 sm:px-4">
-          <div role="group" aria-label="Prompt suggestions" className="flex flex-wrap items-center gap-x-1.5 px-0.5">
-            {suggestions.map(suggestion => (
-              <button
-                type="button"
-                key={suggestion.label}
-                title={suggestion.label}
-                onClick={() => { setPrompt(suggestion.prompt); input.current?.focus() }}
-                className="group inline-flex min-h-11 items-center rounded-full text-sm text-muted"
-              >
-                <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-line bg-shell px-2 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
-                  <Icon name={suggestion.icon} size={14} />
-                  {suggestion.icon === 'palette' ? 'Colors' : suggestion.icon === 'text' ? 'Refine copy' : 'Add section'}
-                </span>
-              </button>
-            ))}
+          <div className="relative min-w-0">
+            <div
+              role="group"
+              aria-label="Prompt suggestions"
+              ref={row => {
+                if (!row) return
+                const sync = () => { row.dataset.overflow = String(row.scrollWidth - row.clientWidth - row.scrollLeft > 1) }
+                const observer = new ResizeObserver(sync)
+                observer.observe(row)
+                if (row.firstElementChild) observer.observe(row.firstElementChild)
+                row.addEventListener('scroll', sync, { passive: true })
+                sync()
+                return () => {
+                  observer.disconnect()
+                  row.removeEventListener('scroll', sync)
+                }
+              }}
+              className="peer overflow-x-auto overscroll-x-contain scroll-pr-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            >
+              <div className="flex w-max flex-nowrap items-center gap-1 px-1">
+                {suggestions.map(suggestion => (
+                  <button
+                    type="button"
+                    key={suggestion.label}
+                    title={suggestion.label}
+                    onClick={() => { setPrompt(suggestion.prompt); input.current?.focus() }}
+                    className="group inline-flex h-11 min-w-11 shrink-0 items-center rounded-full text-sm leading-4 tracking-tight whitespace-nowrap text-muted focus-visible:outline-offset-[-2px]"
+                  >
+                    <span className="inline-flex h-6 items-center gap-1 rounded-full border border-line bg-shell px-1.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
+                      <Icon name={suggestion.icon} size={12} />
+                      {suggestion.icon === 'palette' ? 'Colors' : suggestion.icon === 'text' ? 'Refine copy' : 'Add section'}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+            <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-6 bg-linear-to-l from-panel to-transparent opacity-0 transition-opacity peer-data-[overflow=true]:opacity-100" />
           </div>
           <form onSubmit={submit} className="flex min-w-0 items-end rounded-xl border border-[#45434b] bg-[#1d1d22] p-0.5 focus-within:border-accent">
             <label
