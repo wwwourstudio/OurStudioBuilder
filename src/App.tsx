@@ -205,7 +205,7 @@ export default function App() {
             <rect x=".5" y=".5" width="35" height="35" rx="10" fill="var(--color-black)" stroke="var(--color-line)" />
             <path
               d="M24.7 10.9a9.8 9.8 0 0 0-15.5 11.4l6.2-6.5H20m-8.7 9.3a9.8 9.8 0 0 0 15.5-11.4l-6.2 6.5H16"
-              stroke="var(--color-accent)"
+              stroke="#c4b5fd"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
