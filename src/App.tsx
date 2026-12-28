@@ -219,7 +219,7 @@ export default function App() {
       </div>
       <div className="flex shrink-0 items-center gap-2 rounded-lg">
         <button type="button" className={`${iconButton} hidden sm:inline-flex`} onClick={() => history.current?.showModal()} title="Version history" aria-label="Version history"><Icon name="history" /></button>
-        <button type="button" onClick={exportSite} disabled={exporting} title="Download HTML to publish on your own host" aria-label="Publish: download HTML for hosting" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 text-[12px] font-bold text-muted hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="globe" size={16} />{exporting ? 'Preparing…' : 'Publish'}</button>
+        <button type="button" onClick={exportSite} disabled={exporting} title="Download HTML to publish on your own host" aria-label="Publish: download HTML for hosting" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 text-[14px] font-bold text-muted hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="globe" size={16} />{exporting ? 'Preparing…' : 'Publish'}</button>
       </div>
     </header>
 
@@ -229,7 +229,7 @@ export default function App() {
 
     <main className={`grid min-h-0 flex-1 grid-cols-1 ${expanded ? '' : 'md:grid-cols-[minmax(300px,28fr)_minmax(0,72fr)]'}`}>
       <aside aria-label="Studio chat" className={`${expanded ? 'hidden' : mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-panel md:border-r md:border-line`}>
-        <div ref={chat} className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-4 text-[12px] sm:px-5 [&_*]:text-[12px]!">
+        <div ref={chat} className="min-h-0 flex-1 overflow-y-auto p-[15px] text-[12px] [&_*]:text-[12px]!">
           <div className="ml-7 mb-5 rounded-xl border border-[#49323d] bg-[#292029] p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
           <div role="log" aria-label="Conversation" className="space-y-5">
             <Assistant avatarStyle="border-line [background-color:var(--tw-gradient-via)]">
@@ -324,7 +324,7 @@ export default function App() {
       </aside>
 
       <section aria-label="Live website preview" className={`${mobilePanel === 'preview' || expanded ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-[#131318]`}>
-        <div className="flex h-fit shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-3 py-0.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-4">
+        <div className="flex h-fit shrink-0 items-center justify-between gap-2 border-b border-line bg-panel pt-0 pr-2 pb-0 pl-2 sm:grid sm:grid-cols-[1fr_auto_1fr]">
           <button
             type="button"
             title="Edit with Studio chat"
@@ -335,7 +335,7 @@ export default function App() {
             }}
             className="group inline-flex min-h-11 shrink-0 items-center justify-self-start rounded-lg text-sm font-medium text-muted"
           >
-            <span className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-accent bg-[rgba(255,115,155,0.17)] px-2.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d="m5 3 14 10-6.4 1.4L9.7 20 5 3Z" /></svg>
               Edit
             </span>
