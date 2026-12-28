@@ -282,11 +282,14 @@ export default function App() {
 
       <section aria-label="Live website preview" className={`${mobilePanel === 'preview' || expanded ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-[#131318]`}>
         <div className="flex h-fit shrink-0 items-center justify-between gap-2 border-b border-line bg-panel px-3 py-0.5 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-4">
-          <span className="inline-flex items-center gap-2 font-semibold text-ink"><span className="text-muted"><Icon name="panel" size={15} /></span> Preview</span>
+          <span className="inline-flex items-center gap-2 font-semibold text-ink">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="shrink-0 text-muted"><path d="m5 3 14 10-6.4 1.4L9.7 20 5 3Z" /></svg>
+            Edit
+          </span>
           <div role="group" aria-label="Preview device" className="relative isolate flex items-center before:absolute before:inset-x-0 before:inset-y-1 before:-z-10 before:rounded-lg before:border before:border-line before:bg-shell">
             {(['desktop', 'mobile'] as const).map(mode => {
               const label = mode === 'desktop' ? 'Desktop' : 'Mobile'
-              return <button type="button" key={mode} aria-label={`${label} preview`} title={`${label} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className="group grid min-h-11 min-w-11 place-items-center rounded-lg p-1.5 text-muted">
+              return <button type="button" key={mode} aria-label={`${label} preview`} title={`${label} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className={`group grid min-h-11 min-w-11 place-items-center rounded-lg text-muted ${mode === 'desktop' ? 'pt-2 pr-1 pb-2 pl-1' : 'p-1.5'}`}>
                 <span className="flex h-8 w-full min-w-8 items-center justify-center gap-1.5 rounded-md border border-transparent transition-colors group-hover:bg-raised group-hover:text-white group-aria-pressed:border-[#6a3e52] group-aria-pressed:bg-[#34232e] group-aria-pressed:text-[#ffd4e1] lg:px-2">
                   <Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={16} />
                   <span className="hidden font-medium lg:inline">{label}</span>
