@@ -210,7 +210,7 @@ export default function App() {
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <button type="button" className={`${iconButton} hidden sm:inline-flex`} onClick={() => history.current?.showModal()} title="Version history" aria-label="Version history"><Icon name="history" /></button>
-        <button type="button" onClick={exportSite} disabled={exporting} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-line bg-black px-3 font-bold text-white hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="download" size={16} />{exporting ? 'Exporting…' : 'Export'}</button>
+        <button type="button" onClick={exportSite} disabled={exporting} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 font-bold text-white hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="download" size={16} />{exporting ? 'Exporting…' : 'Export'}</button>
       </div>
     </header>
 
@@ -222,7 +222,6 @@ export default function App() {
       <aside aria-label="Studio chat" className={`${expanded ? 'hidden' : mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-panel md:border-r md:border-line`}>
         <div className="flex min-h-[61px] shrink-0 items-center justify-between gap-2 border-b border-line px-4 sm:px-5">
           <h1 className="flex items-center gap-2 font-semibold text-white"><Icon name="sparkle" size={17} /> Studio chat</h1>
-          <span className="rounded-md border border-line px-2 py-1 text-xs text-muted">Local demo</span>
         </div>
         <div ref={chat} className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-4 sm:px-5">
           <div className="mb-5 flex items-center gap-3 text-center text-xs font-semibold tracking-[.12em] text-muted"><span className="h-px flex-1 bg-line" /> WORKSPACE <span className="h-px flex-1 bg-line" /></div>
