@@ -217,7 +217,7 @@ export default function App() {
         <button type="button" className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-md text-left font-medium text-white hover:text-accent" onClick={() => history.current?.showModal()} aria-label="Northline project, version history"><span className="truncate">Northline</span><Icon name="chevron" size={15} /></button>
         <span className="hidden items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 py-1 text-xs text-muted sm:inline-flex"><span className="size-1.5 rounded-full bg-[#b4df9d]" /> Draft</span>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
+      <div className="flex shrink-0 items-center gap-2 rounded-lg">
         <button type="button" className={`${iconButton} hidden sm:inline-flex`} onClick={() => history.current?.showModal()} title="Version history" aria-label="Version history"><Icon name="history" /></button>
         <button type="button" onClick={exportSite} disabled={exporting} title="Download HTML to publish on your own host" aria-label="Publish: download HTML for hosting" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 font-bold text-muted hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="globe" size={16} />{exporting ? 'Preparing…' : 'Publish'}</button>
       </div>
@@ -230,8 +230,7 @@ export default function App() {
     <main className={`grid min-h-0 flex-1 grid-cols-1 ${expanded ? '' : 'md:grid-cols-[minmax(300px,28fr)_minmax(0,72fr)]'}`}>
       <aside aria-label="Studio chat" className={`${expanded ? 'hidden' : mobilePanel === 'chat' ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-col bg-panel md:border-r md:border-line`}>
         <div ref={chat} className="min-h-0 flex-1 overflow-y-auto px-4 pt-5 pb-4 text-[12px] sm:px-5 [&_*]:text-[12px]!">
-          <div className="mb-5 flex items-center gap-3 text-center text-xs font-semibold tracking-[.12em] text-muted"><span className="h-px flex-1 bg-line" /> WORKSPACE <span className="h-px flex-1 bg-line" /></div>
-          <div className="ml-7 mb-5 rounded-xl rounded-tr-sm border border-[#49323d] bg-[#292029] p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
+          <div className="ml-7 mb-5 rounded-xl border border-[#49323d] bg-[#292029] p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
           <div role="log" aria-label="Conversation" className="space-y-5">
             <Assistant avatarStyle="border-line [background-color:var(--tw-gradient-via)]">
               <p className="leading-relaxed text-muted">I built a first draft for Northline with an immersive hero, featured journeys, and a layout that adapts to any screen.</p>
@@ -336,7 +335,7 @@ export default function App() {
             }}
             className="group inline-flex min-h-11 shrink-0 items-center justify-self-start rounded-lg text-sm font-medium text-muted"
           >
-            <span className="inline-flex h-8 items-center gap-1.5 rounded-md border border-line px-2.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
+            <span className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-line px-2.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
               <svg aria-hidden="true" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" className="shrink-0"><path d="m5 3 14 10-6.4 1.4L9.7 20 5 3Z" /></svg>
               Edit
             </span>
@@ -359,11 +358,6 @@ export default function App() {
         </div>
         <div className="flex min-h-0 flex-1 justify-center bg-[radial-gradient(ellipse_at_top,#23232b_0%,#141419_65%)] p-2 sm:p-4 xl:p-5">
           <div className={`flex min-h-0 w-full min-w-0 flex-col overflow-hidden rounded-xl border border-[#393941] bg-panel shadow-[0_12px_45px_#0007] ${device === 'mobile' ? 'max-w-[390px]' : ''}`}>
-            <div className="grid h-10 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-line px-3">
-              <div className="flex gap-1.5" aria-hidden="true">{[0, 1, 2].map(dot => <span key={dot} className="size-2 rounded-full bg-[#62616c]" />)}</div>
-              <span className="flex items-center gap-1.5 text-sm text-muted"><Icon name="globe" size={14} /> northline /</span>
-              <span className="justify-self-end text-xs tabular-nums text-muted">{device === 'mobile' ? 'Mobile' : 'Desktop'}</span>
-            </div>
             <iframe key={revision} title="Northline website preview" sandbox="" srcDoc={documentFor(site, imageUrls)} className="min-h-0 w-full flex-1 bg-[#202e29]" />
           </div>
         </div>
