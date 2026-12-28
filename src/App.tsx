@@ -201,7 +201,7 @@ export default function App() {
     <header className="flex min-h-[66px] shrink-0 items-center justify-between gap-2 border-b border-line px-3 sm:gap-4 sm:px-5">
       <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <div className="flex shrink-0 items-center gap-2">
-          <svg aria-hidden="true" viewBox="0 0 36 36" className="size-8 shrink-0 sm:size-9" fill="none">
+          <svg aria-hidden="true" viewBox="0 0 36 36" className="size-8 shrink-0 sm:size-9 border-[0px] border-[rgba(0,_0,_0,_0)] border-none" fill="none">
             <rect x=".5" y=".5" width="35" height="35" rx="10" fill="var(--color-black)" stroke="var(--color-white)" />
             <path
               d="M24.7 10.9a9.8 9.8 0 0 0-15.5 11.4l6.2-6.5H20m-8.7 9.3a9.8 9.8 0 0 0 15.5-11.4l-6.2 6.5H16"
@@ -211,7 +211,7 @@ export default function App() {
               strokeLinejoin="round"
             />
           </svg>
-          <span className="font-kodchasan text-[15px] leading-none font-bold tracking-[-0.04em] text-white sm:text-[17px]">OurStudio</span>
+          <span className="font-kodchasan text-[15px] leading-none font-bold tracking-[-0.04em] text-white">OurStudio</span>
         </div>
         <span className="text-lg text-[#777680]" aria-hidden="true">/</span>
         <button type="button" className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-md text-left font-medium text-white hover:text-accent" onClick={() => history.current?.showModal()} aria-label="Northline project, version history"><span className="truncate text-[12px]">Northline</span><Icon name="chevron" size={15} /></button>
