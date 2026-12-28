@@ -246,36 +246,49 @@ export default function App() {
           </div>
         </div>
 
-        <div className="shrink-0 px-4 pb-3 sm:px-5">
-          <div className="mb-2 flex flex-wrap gap-1.5">
-            {suggestions.map(suggestion => <button type="button" key={suggestion.label} onClick={() => { setPrompt(suggestion.prompt); input.current?.focus() }} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-line px-2 text-sm text-muted hover:bg-raised hover:text-white"><Icon name={suggestion.icon} size={14} />{suggestion.label}</button>)}
-          </div>
-          <form onSubmit={submit} className="rounded-xl border border-[#45434b] bg-[#1d1d22] p-2 focus-within:border-accent">
-            <textarea ref={input} aria-label="Describe a website change" value={prompt} maxLength={1000} onChange={event => setPrompt(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit() } }} placeholder="Describe what you want to change…" rows={2} className="block w-full resize-none rounded-md px-2 py-2 leading-relaxed placeholder:text-muted focus-visible:outline-none" />
-            <div className="flex items-center justify-between gap-2 pl-2">
-              <label
-                className="relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-raised hover:text-white focus-within:ring-2 focus-within:ring-accent"
-                onDragOver={event => {
-                  if (event.dataTransfer.types.includes('Files')) {
-                    event.preventDefault()
-                    event.dataTransfer.dropEffect = 'copy'
-                  }
-                }}
-                onDrop={event => {
-                  if (!event.dataTransfer.files.length) return
-                  event.preventDefault()
-                  const picker = event.currentTarget.querySelector('input')
-                  if (picker) {
-                    picker.files = event.dataTransfer.files
-                    picker.focus()
-                  }
-                }}
+        <div className="shrink-0 border-t border-line bg-panel px-3 pt-0.5 pb-3 sm:px-4">
+          <div role="group" aria-label="Prompt suggestions" className="flex flex-wrap items-center gap-x-1.5 px-0.5">
+            {suggestions.map(suggestion => (
+              <button
+                type="button"
+                key={suggestion.label}
+                title={suggestion.label}
+                onClick={() => { setPrompt(suggestion.prompt); input.current?.focus() }}
+                className="group inline-flex min-h-11 items-center rounded-full text-sm text-muted"
               >
-                <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.65} strokeLinecap="round" strokeLinejoin="round"><path d="m21.4 11.6-8.9 8.9a5 5 0 0 1-7.1-7.1l9.9-9.9a3.3 3.3 0 0 1 4.7 4.7l-9.9 9.9a1.7 1.7 0 0 1-2.4-2.4l8.9-8.9" /></svg>
-                <input type="file" multiple aria-label="Attach files or images (local only)" title="Attach files or images (local only)" className="absolute inset-0 size-full cursor-pointer opacity-0 file:cursor-pointer" />
-              </label>
-              <button type="submit" aria-label="Send prompt" title="Send prompt" disabled={!prompt.trim()} className="grid size-11 shrink-0 place-items-center rounded-lg bg-black text-white enabled:hover:text-accent disabled:text-muted"><Icon name="up" size={19} /></button>
-            </div>
+                <span className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-line bg-shell px-2 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
+                  <Icon name={suggestion.icon} size={14} />
+                  {suggestion.icon === 'palette' ? 'Colors' : suggestion.icon === 'text' ? 'Refine copy' : 'Add section'}
+                </span>
+              </button>
+            ))}
+          </div>
+          <form onSubmit={submit} className="flex min-w-0 items-end rounded-xl border border-[#45434b] bg-[#1d1d22] p-0.5 focus-within:border-accent">
+            <label
+              className="relative grid size-11 shrink-0 cursor-pointer place-items-center rounded-lg text-muted hover:bg-raised hover:text-white focus-within:ring-2 focus-within:ring-accent"
+              onDragOver={event => {
+                if (event.dataTransfer.types.includes('Files')) {
+                  event.preventDefault()
+                  event.dataTransfer.dropEffect = 'copy'
+                }
+              }}
+              onDrop={event => {
+                if (!event.dataTransfer.files.length) return
+                event.preventDefault()
+                const picker = event.currentTarget.querySelector('input')
+                if (picker) {
+                  picker.files = event.dataTransfer.files
+                  picker.focus()
+                }
+              }}
+            >
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.65} strokeLinecap="round" strokeLinejoin="round"><path d="m21.4 11.6-8.9 8.9a5 5 0 0 1-7.1-7.1l9.9-9.9a3.3 3.3 0 0 1 4.7 4.7l-9.9 9.9a1.7 1.7 0 0 1-2.4-2.4l8.9-8.9" /></svg>
+              <input type="file" multiple aria-label="Attach files or images (local only)" title="Attach files or images (local only)" className="absolute inset-0 size-full cursor-pointer opacity-0 file:cursor-pointer" />
+            </label>
+            <textarea ref={input} aria-label="Describe a website change" value={prompt} maxLength={1000} onChange={event => setPrompt(event.target.value)} onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); event.currentTarget.form?.requestSubmit() } }} placeholder="Describe a change…" rows={1} className="field-sizing-content max-h-28 min-h-11 min-w-0 flex-1 resize-none px-0.5 py-3 leading-5 placeholder:text-muted focus-visible:outline-none" />
+            <button type="submit" aria-label="Send prompt" title="Send prompt" disabled={!prompt.trim()} className="group grid size-11 shrink-0 place-items-center rounded-lg">
+              <span className="grid size-8 place-items-center rounded-lg bg-accent text-[#24111a] transition-colors group-enabled:group-hover:bg-[#ff91ad] group-disabled:bg-raised group-disabled:text-muted"><Icon name="up" size={17} /></span>
+            </button>
           </form>
         </div>
       </aside>
