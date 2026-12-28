@@ -214,12 +214,12 @@ export default function App() {
           <span className="font-kodchasan text-[15px] leading-none font-bold tracking-[-0.04em] text-white sm:text-[17px]">OurStudio</span>
         </div>
         <span className="text-lg text-[#777680]" aria-hidden="true">/</span>
-        <button type="button" className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-md text-left font-medium text-white hover:text-accent" onClick={() => history.current?.showModal()} aria-label="Northline project, version history"><span className="truncate">Northline</span><Icon name="chevron" size={15} /></button>
-        <span className="hidden items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 py-1 text-xs text-muted sm:inline-flex"><span className="size-1.5 rounded-full bg-[#b4df9d]" /> Draft</span>
+        <button type="button" className="flex min-h-11 min-w-0 items-center gap-1.5 rounded-md text-left font-medium text-white hover:text-accent" onClick={() => history.current?.showModal()} aria-label="Northline project, version history"><span className="truncate text-[12px]">Northline</span><Icon name="chevron" size={15} /></button>
+        <span className="hidden items-center gap-1.5 rounded-full border border-line bg-panel px-2.5 py-1 text-[10px] leading-4 text-muted sm:inline-flex"><span className="size-1.5 rounded-full bg-[#b4df9d]" /> Draft</span>
       </div>
       <div className="flex shrink-0 items-center gap-2 rounded-lg">
         <button type="button" className={`${iconButton} hidden sm:inline-flex`} onClick={() => history.current?.showModal()} title="Version history" aria-label="Version history"><Icon name="history" /></button>
-        <button type="button" onClick={exportSite} disabled={exporting} title="Download HTML to publish on your own host" aria-label="Publish: download HTML for hosting" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 font-bold text-muted hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="globe" size={16} />{exporting ? 'Preparing…' : 'Publish'}</button>
+        <button type="button" onClick={exportSite} disabled={exporting} title="Download HTML to publish on your own host" aria-label="Publish: download HTML for hosting" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 text-[12px] font-bold text-muted hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="globe" size={16} />{exporting ? 'Preparing…' : 'Publish'}</button>
       </div>
     </header>
 
