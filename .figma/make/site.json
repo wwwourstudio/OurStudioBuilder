@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Create and refine websites with AI through a prompt-based chat and live preview, helping creators build polished sites faster.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
