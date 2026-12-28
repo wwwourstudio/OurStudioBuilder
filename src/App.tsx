@@ -219,7 +219,7 @@ export default function App() {
       </div>
       <div className="flex shrink-0 items-center gap-2">
         <button type="button" className={`${iconButton} hidden sm:inline-flex`} onClick={() => history.current?.showModal()} title="Version history" aria-label="Version history"><Icon name="history" /></button>
-        <button type="button" onClick={exportSite} disabled={exporting} title="Download HTML to publish on your own host" aria-label="Publish: download HTML for hosting" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 font-bold text-white hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="globe" size={16} />{exporting ? 'Preparing…' : 'Publish'}</button>
+        <button type="button" onClick={exportSite} disabled={exporting} title="Download HTML to publish on your own host" aria-label="Publish: download HTML for hosting" className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-solid border-line bg-black px-3 font-bold text-muted hover:border-muted disabled:opacity-70 sm:px-4"><Icon name="globe" size={16} />{exporting ? 'Preparing…' : 'Publish'}</button>
       </div>
     </header>
 
@@ -233,7 +233,7 @@ export default function App() {
           <div className="mb-5 flex items-center gap-3 text-center text-xs font-semibold tracking-[.12em] text-muted"><span className="h-px flex-1 bg-line" /> WORKSPACE <span className="h-px flex-1 bg-line" /></div>
           <div className="ml-7 mb-5 rounded-xl rounded-tr-sm border border-[#49323d] bg-[#292029] p-3.5 leading-relaxed text-ink">Build a website for Northline, a small-group adventure travel company. Make it bold, cinematic, and easy to explore.</div>
           <div role="log" aria-label="Conversation" className="space-y-5">
-            <Assistant avatarStyle="border-line bg-raised">
+            <Assistant avatarStyle="border-line [background-color:var(--tw-gradient-via)]">
               <p className="leading-relaxed text-muted">I built a first draft for Northline with an immersive hero, featured journeys, and a layout that adapts to any screen.</p>
               <button type="button" onClick={() => { setMobilePanel('preview'); setNotice('Viewing the current Northline draft.') }} className="mt-3.5 flex w-full items-center gap-3 rounded-xl border border-line bg-[#1c1c21] p-3 text-left hover:bg-raised">
                 <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#292b27] text-[#c8e5ad]"><Icon name="layers" size={17} /></span>
@@ -345,9 +345,9 @@ export default function App() {
             {(['desktop', 'mobile'] as const).map(mode => {
               const label = mode === 'desktop' ? 'Desktop' : 'Mobile'
               return <button type="button" key={mode} aria-label={`${label} preview`} title={`${label} preview`} aria-pressed={device === mode} onClick={() => setDevice(mode)} className={`group grid min-h-11 min-w-11 place-items-center rounded-lg text-muted ${mode === 'desktop' ? 'pt-2 pr-1 pb-2 pl-1' : 'p-1.5'}`}>
-                <span className="flex h-8 w-full min-w-8 items-center justify-center gap-1.5 rounded-md border border-transparent transition-colors group-hover:bg-raised group-hover:text-white group-aria-pressed:border-[#6a3e52] group-aria-pressed:bg-[#34232e] group-aria-pressed:text-[#ffd4e1] lg:px-2">
-                  <Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={16} />
-                  <span className="hidden font-medium lg:inline">{label}</span>
+                <span className={`flex h-8 w-full min-w-8 items-center justify-center gap-1.5 rounded-md border transition-colors lg:px-2 ${mode === 'desktop' ? 'border-line bg-[rgba(40,40,48,0.5)] group-hover:ring-1 group-hover:ring-muted group-aria-pressed:ring-1 group-aria-pressed:ring-[#8f576e]' : 'border-transparent group-hover:bg-raised group-hover:text-white group-aria-pressed:border-[#6a3e52] group-aria-pressed:bg-[#34232e] group-aria-pressed:text-[#ffd4e1]'}`}>
+                  <Icon name={mode === 'desktop' ? 'monitor' : 'phone'} size={16} pathStroke={mode === 'desktop' ? 'var(--color-muted)' : undefined} />
+                  <span className={`hidden text-xs font-medium lg:inline ${mode === 'desktop' ? 'text-muted' : ''}`}>{label}</span>
                 </span>
               </button>
             })}
