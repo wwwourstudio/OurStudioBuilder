@@ -283,7 +283,7 @@ export default function App() {
                     onClick={() => { setPrompt(suggestion.prompt); input.current?.focus() }}
                     className="group inline-flex h-11 min-w-11 shrink-0 items-center rounded-full text-sm leading-4 tracking-tight whitespace-nowrap text-muted focus-visible:outline-offset-[-2px]"
                   >
-                    <span className="inline-flex h-7 items-center gap-1 rounded-full border border-line bg-shell px-2.5 transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
+                    <span className="inline-flex h-7 items-center gap-1 rounded-full border border-line bg-shell px-2.5 text-[12px] transition-colors group-hover:border-muted group-hover:bg-raised group-hover:text-ink">
                       <Icon name={suggestion.icon} size={12} />
                       {suggestion.label}
                     </span>
